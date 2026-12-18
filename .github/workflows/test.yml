@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # 環境變數分析：
     # 這裡只放入測試啟動「最小必要」的變數，避開不必要的依賴
     env:
