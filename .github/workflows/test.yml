@@ -38,8 +38,9 @@ jobs:
         run: uv sync --dev
 
       - name: Install Playwright Browsers & Deps
+        id: playwright_install
         run: |
-          uv run python -m playwright install --with-deps chromium
+          uv run python -m playwright install --with-deps --only-shell chromium
           uv run python -m playwright install --list
 
       - name: Build Frontend
@@ -56,7 +57,7 @@ jobs:
           npm run test:coverage
 
       - name: Run Pytest & Generate Reports
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.playwright_install.outcome == 'success' }}
         run: |
           # 執行測試，產出終端機摘要報告 + HTML 詳細報告
           uv run pytest --cov=apps --cov-report=term-missing --cov-report=html
