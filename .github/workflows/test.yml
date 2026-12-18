@@ -20,6 +20,7 @@ jobs:
       CSRF_TRUSTED_ORIGINS: http://localhost,http://127.0.0.1
       DIFY_API_URL: https://api.dify.ai/v1
       DIFY_API_KEY: "dummy-key-for-testing"
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/ms-playwright
 
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -37,7 +38,9 @@ jobs:
         run: uv sync --dev
 
       - name: Install Playwright Browsers & Deps
-        run: uv run playwright install chromium --with-deps
+        run: |
+          uv run python -m playwright install --with-deps chromium
+          uv run python -m playwright install --list
 
       - name: Build Frontend
         run: |
