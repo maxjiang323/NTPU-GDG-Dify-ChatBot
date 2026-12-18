@@ -43,15 +43,21 @@ jobs:
           uv run python -m playwright install --with-deps --only-shell chromium
           uv run python -m playwright install --list
 
-      - name: Build Frontend
+      - name: Install Frontend Dependencies
+        id: frontend_install
+        if: success() || failure()
         run: |
           cd frontend/Dify-ChatBot-V2
           npm ci
+
+      - name: Build Frontend
+        run: |
+          cd frontend/Dify-ChatBot-V2
           npm run build
           ls -la dist/
 
       - name: Run Frontend Tests
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.frontend_install.outcome == 'success' }}
         run: |
           cd frontend/Dify-ChatBot-V2
           npm run test:coverage
